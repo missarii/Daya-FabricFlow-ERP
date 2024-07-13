@@ -505,3 +505,7 @@ echo "Daya FabricFlow ERP"
 # Auto-generated script for commit history
 echo "Daya FabricFlow ERP"
 
+#!/bin/bash
+# Auto-generated script for commit history
+echo "Daya FabricFlow ERP"
+
