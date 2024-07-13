@@ -1542,3 +1542,7 @@ import React from 'react';
 export default function DashboardPage() {
   return null;
 }
+import React from 'react';
+export default function DashboardPage() {
+  return null;
+}
