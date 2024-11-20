@@ -430,3 +430,10 @@ public class DataSeeder {
     public String getName() { return name; };
     public void setName(String n) { this.name = n; };
 }
+package com.dayafabricflow.java;
+
+public class DataSeeder {
+    private String name;
+    public String getName() { return name; };
+    public void setName(String n) { this.name = n; };
+}
