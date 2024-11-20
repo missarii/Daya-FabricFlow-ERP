@@ -303,3 +303,10 @@ public class AuthService {
     public String getName() { return name; };
     public void setName(String n) { this.name = n; };
 }
+package com.dayafabricflow.java;
+
+public class AuthService {
+    private String name;
+    public String getName() { return name; };
+    public void setName(String n) { this.name = n; };
+}
