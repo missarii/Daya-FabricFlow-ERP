@@ -256,3 +256,7 @@ import React from 'react';
 export default function AdminPages() {
   return null;
 }
+import React from 'react';
+export default function AdminPages() {
+  return null;
+}
