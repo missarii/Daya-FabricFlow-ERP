@@ -10,53 +10,113 @@ Smart Fabric & Inventory Management System — an enterprise ERP platform for fa
 
 ---
 
-## 📸 Screenshots
+## 🤝 How It Helps Your Business
 
-<table>
-  <tr>
-    <td><img src="Screenshots/1.png" width="200"/></td>
-    <td><img src="Screenshots/2.png" width="200"/></td>
-    <td><img src="Screenshots/3.png" width="200"/></td>
-    <td><img src="Screenshots/4.png" width="200"/></td>
-  </tr>
-  <tr>
-    <td><img src="Screenshots/5.png" width="200"/></td>
-    <td><img src="Screenshots/6.png" width="200"/></td>
-    <td><img src="Screenshots/7.png" width="200"/></td>
-    <td><img src="Screenshots/8.png" width="200"/></td>
-  </tr>
-  <tr>
-    <td><img src="Screenshots/9.png" width="200"/></td>
-    <td><img src="Screenshots/10.png" width="200"/></td>
-    <td><img src="Screenshots/11.png" width="200"/></td>
-    <td></td>
-  </tr>
-</table>
+**Daya FabricFlow ERP** digitizes the end-to-end flow of fabric rolls — from goods receipt and warehouse storage through production, quality inspection, material issue, and consumption. Instead of paper logs and scattered spreadsheets, your company gets one source of truth for every roll of fabric, every purchase order, and every production job.
+
+### Business Benefits
+
+| Benefit | Impact |
+|---------|--------|
+| **Real-time inventory visibility** | Know exactly how much fabric is on hand, where it is, and whether it is available for production — no more over-ordering or stock-outs. |
+| **Faster goods receipt** | Receive and inspect incoming fabric rolls quickly with barcode/QR scanning, reducing dock-to-stock time. |
+| **Reduced waste & loss** | Track every roll from receipt to consumption, so nothing goes missing and quality issues are caught early. |
+| **Better production planning** | Production orders are linked to real inventory, so you can schedule jobs confidently and avoid delays. |
+| **Supplier & procurement control** | Manage quotations, purchase orders, and supplier performance in one place. |
+| **Quality assurance** | Record inspections and non-conformance reports (NCR) so defective fabric never reaches production. |
+| **Role-based security** | Each user sees only what their role allows, with full audit trails for compliance. |
+| **Instant reporting** | Export stock, movements, and production reports to Excel or PDF for management and auditors. |
 
 ---
 
-## 🚀 Overview
+## 📸 Screenshot
 
-**Daya FabricFlow ERP** is a full-stack enterprise resource planning system built for textile and fabric manufacturing operations. It digitizes the end-to-end flow of fabric rolls — from goods receipt and warehouse storage through production, quality inspection, material issue, and consumption — with role-based access, barcode/QR scanning, reporting, and Excel/PDF export.
+<img src="Screenshots/1.png" width="700" alt="Daya FabricFlow ERP Dashboard"/>
 
-### Tech Stack
+---
 
-| Layer | Technology |
-|-------|------------|
-| **Backend** | Spring Boot 3.4.3, Java 21 |
-| **Security** | Spring Security + JWT (JJWT) |
-| **Data Access** | Spring Data JPA, Spring Data JDBC, Flyway migrations |
-| **Databases** | PostgreSQL (primary), Oracle 23ai (optional profile) |
-| **API Docs** | SpringDoc OpenAPI / Swagger UI |
-| **Messaging** | RabbitMQ |
-| **Caching / Sessions** | Redis |
-| **Observability** | Micrometer + Prometheus, Grafana |
-| **Frontend** | React 18, TypeScript, Vite |
-| **UI Framework** | Material UI (MUI), Tailwind CSS |
-| **State / Data** | TanStack React Query, React Hook Form, Zod, Recharts |
-| **Testing** | JUnit, Spring Boot Test, Vitest, React Testing Library |
-| **DevOps** | Docker, Docker Compose, Nginx |
+## ✨ Features & Functionalities
 
+### Dashboard
+- KPI cards and charts for stock levels, open purchase orders, production orders, and quality alerts.
+
+### Inventory Management
+- Real-time stock balance per fabric roll and material.
+- Track stock across multiple warehouses and locations.
+
+### Goods Receipt
+- Receive incoming fabric rolls against purchase orders.
+- Inspect and record roll condition, quantity, and batch details.
+
+### Material Issues & Consumption
+- Issue fabric and materials to production orders.
+- Record actual consumption against planned usage.
+
+### Production Orders
+- Create, schedule, and track manufacturing orders from start to finish.
+- Link production output to inventory and material consumption.
+
+### Procurement & Suppliers
+- Manage quotations, purchase orders, and supplier master data.
+- Track order status from request to delivery.
+
+### Warehouse Operations
+- Transfer stock between warehouses and locations.
+- Record stock movements, reservations, and adjustments.
+
+### Quality Management
+- Run inspections on received and in-process fabric.
+- Log non-conformance reports (NCR) for defective materials.
+
+### Barcode / QR Scanner
+- Scan fabric roll labels to instantly open roll details and update status.
+
+### Reports & Exports
+- Export inventory, movement, and production data to Excel (Apache POI) and PDF (OpenPDF).
+
+### Authentication & Security
+- JWT-based login with role-based access control (RBAC).
+- Login history and audit logging for traceability.
+
+---
+
+## 🏢 How to Work with Your Company Business Process
+
+Follow this flow to run your fabric business through Daya FabricFlow ERP:
+
+### 1. Set Up Master Data
+- Add your **warehouses** and storage locations.
+- Create **material masters** (fabric types, colors, widths, UoM).
+- Register **suppliers** and **users** with their roles.
+
+### 2. Procurement (Buy Fabric)
+- Create a **Purchase Order** for the fabric you need.
+- Send **quotations** to suppliers and compare offers.
+- Approve the PO and track it until delivery.
+
+### 3. Goods Receipt (Receive Fabric)
+- When fabric arrives, create a **Goods Receipt** against the PO.
+- Scan or enter each roll's details (length, width, color, batch).
+- Run an **inspection** and record the result.
+- Accepted stock is added to inventory; rejected stock is flagged via an **NCR**.
+
+### 4. Inventory & Warehouse
+- View real-time **stock on hand** by roll, material, or warehouse.
+- Move stock between warehouses with **transfers**.
+- Reserve fabric for upcoming orders; record **adjustments** for finds or losses.
+
+### 5. Production (Make Goods)
+- Create a **Production Order** for the item to be manufactured.
+- Issue the required fabric and materials to the order.
+- Record **consumption** as work progresses.
+- Receive finished output back into inventory.
+
+### 6. Quality & Reporting
+- Schedule **inspections** at receipt and during production.
+- Log **non-conformance reports** when quality falls below standard.
+- Export **Excel/PDF reports** for stock valuation, production output, and supplier performance.
+
+---
 
 ## 📁 Project Structure
 
@@ -64,7 +124,7 @@ Smart Fabric & Inventory Management System — an enterprise ERP platform for fa
 Daya FabricFlow ERP/
 ├── backend/                      # Spring Boot Java 21 backend
 │   └── src/main/java/com/dayafabricflow/
-│       ├── auth/                 # Authentication, login history, JWT, security
+│       ├── auth/                 # Authentication, JWT, security
 │       ├── common/               # API base, config, exceptions, utils
 │       ├── goodsreceipt/         # Goods receipt processing
 │       ├── inventory/            # Inventory & stock management
@@ -72,23 +132,22 @@ Daya FabricFlow ERP/
 │       ├── notification/         # Notifications
 │       ├── procurement/          # Purchase orders, quotations, suppliers
 │       ├── production/           # Production orders
-│       ├── quality/              # Inspections, NCR (non-conformance reports)
+│       ├── quality/              # Inspections, NCR
 │       ├── reporting/            # Reports & exports (Excel/PDF)
 │       ├── reservation/          # Stock reservations
 │       ├── supplier/             # Supplier management
-│       └── warehouse/            # Warehouses, transfers, movements, adjustments
+│       └── warehouse/            # Warehouses, transfers, movements
 ├── frontend/                     # React + TypeScript Vite frontend
 │   ├── src/
 │   │   ├── pages/                # Dashboard, Inventory, Materials, POs, etc.
-│   │   ├── components/           # Reusable UI components
-│   │   ├── hooks/, api/, types/, layouts/
+│   │   ├── components/, hooks/, api/, types/, layouts/
 │   │   └── App.tsx, main.tsx
 │   ├── public/                   # Static assets (logo, auth background)
 │   └── dist/                     # Production build
 ├── database/                     # SQL migrations & seed data
 ├── docs/                         # Documentation
 ├── infrastructure/               # Dockerfiles, Nginx, monitoring configs
-├── Screenshots/                  # UI screenshots (1.png – 11.png)
+├── Screenshots/                  # UI screenshots
 ├── Assets/                       # Brand assets (Daya logo)
 ├── docker-compose.yml            # Multi-service local stack
 ├── .env.example                  # Environment variable template
@@ -97,53 +156,27 @@ Daya FabricFlow ERP/
 
 ---
 
-## ✨ Key Features
-
-- **Dashboard** — KPI cards and charts for stock, orders, and production overview
-- **Inventory** — Real-time stock levels and fabric roll tracking
-- **Goods Receipt** — Receive and inspect incoming fabric rolls
-- **Material Issues & Consumption** — Issue materials to production and track consumption
-- **Production Orders** — Create and manage manufacturing orders
-- **Procurement** — Purchase orders, quotations, and supplier management
-- **Warehouse** — Transfers, movements, reservations, and adjustments across warehouses
-- **Quality** — Inspections and non-conformance reports (NCR)
-- **Barcode / QR Scanner** — Scan fabric roll labels via ZXing integration
-- **Reports** — Export data to Excel (Apache POI) and PDF (OpenPDF)
-- **Authentication & RBAC** — JWT-based login with roles and permissions
-- **Audit** — Login history and change tracking
-
-
 ## 🛠️ Getting Started
 
 ### Prerequisites
 
 - Java 21+
 - Node.js 18+ and npm
-- Docker & Docker Compose (for PostgreSQL, Redis, RabbitMQ)
+- Docker & Docker Compose
 - Maven 3.9+
 
 ### Option 1: Docker Compose (recommended)
 
 ```bash
-# Clone the repo
-git clone <repository-url>
 cd "Daya FabricFlow ERP"
-
-# Copy environment config
 cp .env.example .env
 # Edit .env with your secrets (JWT_SECRET, DB passwords, etc.)
-
-# Start the full stack
 docker compose up -d
 ```
 
-Services:
 - Backend API: `http://localhost:8080`
-- Frontend: `http://localhost:5173` (or proxied via Nginx on port 80)
+- Frontend: `http://localhost:5173`
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
-- PostgreSQL: `localhost:5432`
-- Redis: `localhost:6379`
-- RabbitMQ: `localhost:5672` (management UI on 15672)
 
 ### Option 2: Local run with run-all.sh
 
@@ -151,8 +184,6 @@ Services:
 chmod +x run-all.sh
 ./run-all.sh
 ```
-
-This starts PostgreSQL via Docker, then runs the Spring Boot backend and Vite frontend together.
 
 ### Backend only
 
@@ -171,8 +202,8 @@ java -jar target/fabricflow-erp-1.0.0.jar \
 ```bash
 cd frontend
 npm install
-npm run dev   # dev server on :5173
-npm run build # production build
+npm run dev      # dev server on :5173
+npm run build    # production build
 ```
 
 ---
@@ -180,11 +211,11 @@ npm run build # production build
 ## 🧪 Testing
 
 ```bash
-# Backend tests
+# Backend
 cd backend
 mvn test
 
-# Frontend tests
+# Frontend
 cd frontend
 npm install
 npm run test
@@ -194,13 +225,13 @@ npm run test
 
 ## 📦 API Documentation
 
-Once the backend is running, open Swagger UI:
+Open Swagger UI once the backend is running:
 
 ```
 http://localhost:8080/swagger-ui.html
 ```
 
-OpenAPI spec is available at `http://localhost:8080/v3/api-docs`.
+OpenAPI spec: `http://localhost:8080/v3/api-docs`
 
 ---
 
@@ -217,9 +248,3 @@ OpenAPI spec is available at `http://localhost:8080/v3/api-docs`.
 ## 📄 License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
-
----
-
-## 🙌 Acknowledgments
-
-Built with ❤️ using Spring Boot, React, Material UI, and the Daya FabricFlow ERP open-source community.
