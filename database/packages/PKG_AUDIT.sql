@@ -1,0 +1,41 @@
+-- ============================================================================
+-- PKG_AUDIT: Centralized Enterprise Audit Trail Package
+-- ============================================================================
+CREATE OR REPLACE PACKAGE PKG_AUDIT AS
+    PROCEDURE LOG_EVENT(
+        P_USER_ID        IN NUMBER,
+        P_USERNAME       IN VARCHAR2,
+        P_ACTION         IN VARCHAR2,
+        P_ENTITY_TYPE    IN VARCHAR2,
+        P_ENTITY_ID      IN VARCHAR2,
+        P_PREVIOUS_VALUE IN CLOB DEFAULT NULL,
+        P_NEW_VALUE      IN CLOB DEFAULT NULL,
+        P_CORRELATION_ID IN VARCHAR2 DEFAULT NULL,
+        P_IP_ADDRESS     IN VARCHAR2 DEFAULT NULL
+    );
+END PKG_AUDIT;
+/
+
+CREATE OR REPLACE PACKAGE BODY PKG_AUDIT AS
+    PROCEDURE LOG_EVENT(
+        P_USER_ID        IN NUMBER,
+        P_USERNAME       IN VARCHAR2,
+        P_ACTION         IN VARCHAR2,
+        P_ENTITY_TYPE    IN VARCHAR2,
+        P_ENTITY_ID      IN VARCHAR2,
+        P_PREVIOUS_VALUE IN CLOB DEFAULT NULL,
+        P_NEW_VALUE      IN CLOB DEFAULT NULL,
+        P_CORRELATION_ID IN VARCHAR2 DEFAULT NULL,
+        P_IP_ADDRESS     IN VARCHAR2 DEFAULT NULL
+    ) AS
+    BEGIN
+        INSERT INTO AUDIT_LOGS (
+            USER_ID, USERNAME, ACTION, ENTITY_TYPE, ENTITY_ID,
+            PREVIOUS_VALUE, NEW_VALUE, CORRELATION_ID, IP_ADDRESS
+        ) VALUES (
+            P_USER_ID, P_USERNAME, P_ACTION, P_ENTITY_TYPE, P_ENTITY_ID,
+            P_PREVIOUS_VALUE, P_NEW_VALUE, P_CORRELATION_ID, P_IP_ADDRESS
+        );
+    END LOG_EVENT;
+END PKG_AUDIT;
+/

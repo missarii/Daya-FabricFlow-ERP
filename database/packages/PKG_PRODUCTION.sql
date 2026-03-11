@@ -1,0 +1,51 @@
+-- ============================================================================
+-- PKG_PRODUCTION: Material Issuing, Returns & Wastage Reconciliation
+-- ============================================================================
+CREATE OR REPLACE PACKAGE PKG_PRODUCTION AS
+    PROCEDURE RECORD_CONSUMPTION(
+        P_PRODUCTION_ORDER_ID IN NUMBER,
+        P_MATERIAL_ID         IN NUMBER,
+        P_ROLL_ID             IN NUMBER,
+        P_ISSUED_QTY          IN NUMBER,
+        P_CONSUMED_QTY        IN NUMBER,
+        P_RETURNED_QTY        IN NUMBER,
+        P_WASTAGE_QTY         IN NUMBER,
+        P_WASTAGE_REASON      IN VARCHAR2,
+        P_USER_ID             IN NUMBER
+    );
+END PKG_PRODUCTION;
+/
+
+CREATE OR REPLACE PACKAGE BODY PKG_PRODUCTION AS
+    PROCEDURE RECORD_CONSUMPTION(
+        P_PRODUCTION_ORDER_ID IN NUMBER,
+        P_MATERIAL_ID         IN NUMBER,
+        P_ROLL_ID             IN NUMBER,
+        P_ISSUED_QTY          IN NUMBER,
+        P_CONSUMED_QTY        IN NUMBER,
+        P_RETURNED_QTY        IN NUMBER,
+        P_WASTAGE_QTY         IN NUMBER,
+        P_WASTAGE_REASON      IN VARCHAR2,
+        P_USER_ID             IN NUMBER
+    ) AS
+    BEGIN
+        IF ABS((P_CONSUMED_QTY + P_RETURNED_QTY + P_WASTAGE_QTY) - P_ISSUED_QTY) > 0.01 THEN
+            RAISE_APPLICATION_ERROR(-20601, 'Consumed + Returned + Wastage must reconcile to Issued quantity.');
+        END IF;
+
+        INSERT INTO MATERIAL_CONSUMPTION (
+            PRODUCTION_ORDER_ID, MATERIAL_ID, ROLL_ID, ISSUED_QTY,
+            ACTUAL_CONSUMED_QTY, RETURNED_QTY, WASTAGE_QTY, WASTAGE_REASON, RECORDED_BY
+        ) VALUES (
+            P_PRODUCTION_ORDER_ID, P_MATERIAL_ID, P_ROLL_ID, P_ISSUED_QTY,
+            P_CONSUMED_QTY, P_RETURNED_QTY, P_WASTAGE_QTY, P_WASTAGE_REASON, P_USER_ID
+        );
+
+        UPDATE MATERIAL_REQUIREMENTS
+        SET CONSUMED_QTY = CONSUMED_QTY + P_CONSUMED_QTY,
+            RETURNED_QTY = RETURNED_QTY + P_RETURNED_QTY,
+            WASTAGE_QTY  = WASTAGE_QTY + P_WASTAGE_QTY
+        WHERE PRODUCTION_ORDER_ID = P_PRODUCTION_ORDER_ID AND MATERIAL_ID = P_MATERIAL_ID;
+    END RECORD_CONSUMPTION;
+END PKG_PRODUCTION;
+/

@@ -1,0 +1,23 @@
+# Compiled & Build Outputs
+backend/target/
+frontend/dist/
+frontend/node_modules/
+*.log
+*.jar
+*.war
+
+# Environment & Secrets
+.env
+*.pem
+*.key
+
+# Uploads & Runtime
+backend/uploads/
+uploads/
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
